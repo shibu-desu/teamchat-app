@@ -52,7 +52,8 @@ sequenceDiagram
     participant DB
 
     投稿者->>Browser: 削除ボタンを押す
-    Browser->>投稿者: 確認ダイアログを表示（Q-15）
+    Browser->>Server: GET /channels/{channel}/messages/{message}/delete-confirm
+    Server-->>Browser: 削除確認ページ（Q-15）
     投稿者->>Browser: 削除を確定する
     Browser->>Server: DELETE /channels/{channel}/messages/{message}
     Server->>Server: セッション確認（F-21）

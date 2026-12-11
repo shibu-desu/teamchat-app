@@ -77,21 +77,23 @@
 | GET | `/channels` | F-05 チャンネル一覧（SC-03） | 要 |
 | GET | `/channels/create` | チャンネル作成画面（SC-06） | 要 |
 | POST | `/channels` | F-06 チャンネルの作成 | 要 |
-| GET | `/channels/{channel}` | F-12 チャンネル（SC-04） | 要 |
+| GET | `/channels/{channel}` | F-12 チャンネル（SC-04）。`page=N` で50件ずつのページを切り替える（省略時は最新ページ）。`highlight={message_id}` を受け取ったときは対象メッセージを含むページを開いて該当位置までスクロールする（Q-16・Q-23） | 要 |
 | GET | `/channels/{channel}/edit` | チャンネル編集画面（SC-07） | 要・作成者のみ |
 | PATCH | `/channels/{channel}` | F-07 チャンネルの編集 | 要・作成者のみ |
 | DELETE | `/channels/{channel}` | F-08 チャンネルの削除 | 要・作成者のみ |
 | GET | `/channels/{channel}/members` | F-09 メンバー一覧（SC-08） | 要・作成者のみ |
 | POST | `/channels/{channel}/members` | F-10 メンバーの追加 | 要・作成者のみ |
-| DELETE | `/channels/{channel}/members/{user}` | F-11 メンバーを外す | 要・作成者のみ |
+| GET | `/channels/{channel}/members/{user}/remove-confirm` | F-11 メンバーを外す確認ページ | 要・作成者のみ |
+| DELETE | `/channels/{channel}/members/{user}` | F-11 メンバーを外す（確認ページから送信） | 要・作成者のみ |
 | POST | `/channels/{channel}/messages` | F-13 メッセージの投稿 | 要 |
 | PATCH | `/channels/{channel}/messages/{message}` | F-14 メッセージの編集（返信も同じルート） | 要・投稿者のみ |
-| DELETE | `/channels/{channel}/messages/{message}` | F-15 メッセージの削除（返信も同じルート） | 要・投稿者のみ |
+| GET | `/channels/{channel}/messages/{message}/delete-confirm` | F-15 メッセージ削除の確認ページ（返信も同じルート） | 要・投稿者のみ |
+| DELETE | `/channels/{channel}/messages/{message}` | F-15 メッセージの削除（確認ページから送信。返信も同じルート） | 要・投稿者のみ |
 | GET | `/channels/{channel}/messages/{message}/thread` | F-16 スレッドの表示（SC-05） | 要 ※1 |
 | POST | `/channels/{channel}/messages/{message}/replies` | F-17 返信の投稿 | 要 |
 | GET | `/search` | F-18 メッセージの検索（SC-09） | 要 |
 
-> ※1 SC-05 はチャンネル画面の右側にパネルとして開く（screens.md §2）。このルートはパネルの中身を返す。
+> ※1 SC-05 はチャンネル画面の右側にパネルとして開く（screens.md §2）。このルートは SC-04 のレイアウトごと返す通常リクエスト（URL が変わる）。JavaScript による部分取得はしない。
 >
 > ※2 **ログイン・新規登録の成功後は、先頭チャンネル（`channels` テーブルを `id` 昇順で取得した最初の行）の `/channels/{channel}` へリダイレクトする**（Q-04）。Laravel のデフォルトリダイレクト先 `/home` は使わない。
 
