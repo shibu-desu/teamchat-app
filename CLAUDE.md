@@ -36,6 +36,21 @@ PHP と artisan は必ず `./vendor/bin/sail` を頭に付けて実行してく�
 - 入力チェックはコントローラーの `validate()` に書き、設計書の「入力チェックとメッセージ一覧」と同じ内容にする。
 - 画面に出す入力チェックのメッセージは日本語にする。
 
+## 守ってほしい書き方
+
+実装中に判断を誤りやすい決めごとをまとめた。理由は設計書にある。
+
+| 決めごと | 在りか |
+|:--|:--|
+| メッセージ（返信含む）の削除は `deleted_at` を更新するだけ。行を消さない | `docs/design/data.md` §2 messages、`docs/design/behavior.md` §1 |
+| チャンネルの削除は物理削除。メッセージ・返信・`channel_user` もすべて消す | `docs/design/data.md` §2、`docs/design/features.md` F-08 |
+| 「見えないリソース」は理由を問わず 404。403 は「見えているリソースへの操作を弾く」場合だけ | `docs/design/behavior.md` §3 |
+| チャンネル名の重複チェックはアプリ側クエリで、対象は「そのユーザーが見えるチャンネル」に限る。DB の UNIQUE 制約は置かない | `docs/design/data.md` §2 channels ※1 |
+| チャンネル作成時は公開・プライベートを問わず作成者の行を `channel_user` に挿入する | `docs/design/data.md` §2 channel_user |
+| ログイン・新規登録の成功後は `/home` でなく先頭チャンネルへリダイレクトする | `docs/design/permissions-api.md` §2 ※2 |
+| 検索（F-18）・公開 API（F-19/F-20）は「呼べる権限あり」でも返すデータをクエリで絞る必要がある | `docs/design/permissions-api.md` §1「この表に収まらないアクセス制御」 |
+| 返信件数は削除済みの返信も含めてカウントする | `docs/design/data.md` §2 messages、`docs/design/behavior.md` §2 |
+
 ## Git とプルリクエスト
 
 イシュー1件に1本のブランチを切り、プルリクエストで受け取る。
