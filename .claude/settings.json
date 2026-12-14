@@ -3,7 +3,8 @@
     "allow": [
       "Bash(./vendor/bin/sail test*)",
       "Bash(./vendor/bin/sail artisan test*)",
-      "Bash(sail artisan test*)"
+      "Bash(sail artisan test*)",
+      "Bash(./vendor/bin/sail pint*)"
     ],
     "deny": [
       "Bash(git push*)",
@@ -20,6 +21,11 @@
       {
         "matcher": "Edit|Write|NotebookEdit",
         "hooks": [
+          {
+            "type": "command",
+            "command": "test -x vendor/bin/sail || exit 0; ./vendor/bin/sail pint >&2",
+            "blocking": false
+          },
           {
             "type": "command",
             "command": "test -x vendor/bin/sail || exit 0; ./vendor/bin/sail test >&2 || exit 2",
