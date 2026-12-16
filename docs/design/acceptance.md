@@ -81,7 +81,7 @@
 | T-11 | チャンネル名 50 文字で作成できる | 境界値 | data.md channels.name, screens.md §4 |
 | T-12 | チャンネル名 51 文字でバリデーションエラーが出る | 境界値 | screens.md §4 |
 | T-13 | 同じ名前のチャンネルを作ろうとするとエラーが出る（見える範囲でのみ） | 異常系 | data.md channels.name ※1, screens.md §4 |
-| T-14 | 削除確認の入力がチャンネル名と一致しないと「削除する（確定）」ボタンが disabled のまま | 異常系 | screens.md SC-07, features.md F-08 |
+| T-14 | 削除確認の入力がチャンネル名と一致しないで「削除する（確定）」を押すと、エラーになってチャンネルは削除されない（JavaScript 禁止のためサーバー側バリデーションで対応） | 異常系 | screens.md SC-07, features.md F-08 |
 | T-15 | チャンネルの作成者以外が編集 URL を直接開くと 403 が返る | 異常系 | behavior.md §3 ※2, permissions-api.md F-07 |
 | T-16 | プライベートチャンネルにメンバーを追加するとそのユーザーがアクセスできる | 正常系 | features.md F-10 |
 | T-17 | メンバーを外すとそのユーザーが当該チャンネルへアクセスすると 404 になる | 正常系 | features.md F-11, behavior.md §3 ※1 |

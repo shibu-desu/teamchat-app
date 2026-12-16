@@ -95,8 +95,7 @@
 
 > ※1 SC-05 はチャンネル画面の右側にパネルとして開く（screens.md §2）。このルートは SC-04 のレイアウトごと返す通常リクエスト（URL が変わる）。JavaScript による部分取得はしない。
 >
-> ※2 **ログイン・新規登録の成功後は、先頭チャンネル（`channels` テーブルを `id` 昇順で取得した最初の行）の `/channels/{channel}` へリダイレクトする**（Q-04）。Laravel のデフォルトリダイレクト先 `/home` は使わない。
-> **Issue #1 の暫定実装**: `channels` テーブルは Issue #2 以降で作成するため、Issue #1 の段階では `/channels` へリダイレクトする。Issue #2 でチャンネルルートが実装されたあと、`Channel::orderBy('id')->first()` を使った先頭チャンネルへのリダイレクトに差し替える。
+> ※2 **ログイン・新規登録の成功後は、先頭チャンネル（`channels` テーブルを `id` 昇順で取得した最初の行）の `/channels/{channel}` へリダイレクトする**（Q-04）。Laravel のデフォルトリダイレクト先 `/home` は使わない。チャンネルが存在しない場合は `/channels` へリダイレクトする。
 
 根拠: channel-show.html・channels.html・channel-edit.html・members.html・thread.html・search.html（画面間のリンク先）・screens.md §2（画面遷移）・Q-04
 

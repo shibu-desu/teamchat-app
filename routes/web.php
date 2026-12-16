@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\ChannelController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -13,7 +14,12 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-    // チャンネル系ルートは Issue #2 以降で実装する（auth ミドルウェアのみ先行定義）
-    Route::get('/channels', fn () => abort(404))->name('channels.index');
-    Route::get('/channels/{channel}', fn () => abort(404))->name('channels.show');
+
+    Route::get('/channels', [ChannelController::class, 'index'])->name('channels.index');
+    Route::get('/channels/create', [ChannelController::class, 'create'])->name('channels.create');
+    Route::post('/channels', [ChannelController::class, 'store'])->name('channels.store');
+    Route::get('/channels/{channel}', [ChannelController::class, 'show'])->name('channels.show');
+    Route::get('/channels/{channel}/edit', [ChannelController::class, 'edit'])->name('channels.edit');
+    Route::patch('/channels/{channel}', [ChannelController::class, 'update'])->name('channels.update');
+    Route::delete('/channels/{channel}', [ChannelController::class, 'destroy'])->name('channels.destroy');
 });
