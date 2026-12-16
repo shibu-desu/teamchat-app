@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Channel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -32,7 +33,11 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect('/channels');
+        $first = Channel::orderBy('id')->first();
+
+        return $first
+            ? redirect()->route('channels.show', $first)
+            : redirect()->route('channels.index');
     }
 
     public function logout(Request $request)
