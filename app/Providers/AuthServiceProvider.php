@@ -10,6 +10,7 @@ class AuthServiceProvider extends ServiceProvider
 {
     protected $policies = [
         Channel::class => ChannelPolicy::class,
+        Message::class => MessagePolicy::class,
     ];
 
     /**
