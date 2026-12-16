@@ -56,7 +56,16 @@ class ChannelController extends Controller
             abort(404);
         }
 
-        return view('channels.show', compact('channel'));
+        $messages = $channel->messages()
+            ->whereNull('parent_id')
+            ->with('user')
+            ->withCount('replies')
+            ->orderBy('id')
+            ->paginate(50);
+
+        $editingId = (int) request('edit');
+
+        return view('channels.show', compact('channel', 'messages', 'editingId'));
     }
 
     public function edit(Channel $channel)

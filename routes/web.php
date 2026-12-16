@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ChannelController;
+use App\Http\Controllers\MessageController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -22,4 +23,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/channels/{channel}/edit', [ChannelController::class, 'edit'])->name('channels.edit');
     Route::patch('/channels/{channel}', [ChannelController::class, 'update'])->name('channels.update');
     Route::delete('/channels/{channel}', [ChannelController::class, 'destroy'])->name('channels.destroy');
+
+    Route::post('/channels/{channel}/messages', [MessageController::class, 'store'])->name('messages.store');
+    Route::patch('/channels/{channel}/messages/{message}', [MessageController::class, 'update'])->name('messages.update');
+    Route::get('/channels/{channel}/messages/{message}/delete-confirm', [MessageController::class, 'deleteConfirm'])->name('messages.delete-confirm');
+    Route::delete('/channels/{channel}/messages/{message}', [MessageController::class, 'destroy'])->name('messages.destroy');
 });
