@@ -53,6 +53,7 @@
         <main class="main main--scroll">
             @yield('content')
         </main>
+        @yield('thread')
     </div>
 </div>
 </body>

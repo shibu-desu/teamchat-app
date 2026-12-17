@@ -49,6 +49,10 @@ class MessageController extends Controller
             'edited_at' => now(),
         ]);
 
+        if ($message->parent_id) {
+            return redirect()->route('threads.show', [$channel, $message->parent_id]);
+        }
+
         return redirect()->route('channels.show', $channel);
     }
 
@@ -71,7 +75,12 @@ class MessageController extends Controller
 
         $this->authorize('delete', $message);
 
+        $parentId = $message->parent_id;
         $message->update(['deleted_at' => now()]);
+
+        if ($parentId) {
+            return redirect()->route('threads.show', [$channel, $parentId]);
+        }
 
         return redirect()->route('channels.show', $channel);
     }

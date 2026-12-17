@@ -30,7 +30,11 @@
                     @method('DELETE')
                     <button class="btn btn--danger" type="submit">削除する</button>
                 </form>
-                <a class="btn" href="{{ route('channels.show', $channel) }}">やめる</a>
+                @if ($message->parent_id)
+                    <a class="btn" href="{{ route('threads.show', [$channel, $message->parent_id]) }}">やめる</a>
+                @else
+                    <a class="btn" href="{{ route('channels.show', $channel) }}">やめる</a>
+                @endif
             </div>
         </div>
     </div>
