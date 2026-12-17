@@ -22,4 +22,9 @@ class ChannelPolicy
     {
         return $user->id === $channel->owner_id;
     }
+
+    public function manageMembers(User $user, Channel $channel): bool
+    {
+        return $channel->is_private && $user->id === $channel->owner_id;
+    }
 }
