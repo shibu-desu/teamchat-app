@@ -7,7 +7,6 @@
       "Bash(./vendor/bin/sail pint*)"
     ],
     "deny": [
-      "Bash(git push*)",
       "Read(./.env)",
       "Read(./.env.local)",
       "Edit(./docs/spec.md)",
