@@ -43,7 +43,7 @@
                 </div>
                 <div class="row__acts">
                     @if (auth()->id() === $ch->owner_id && $ch->is_private)
-                        <a class="btn btn--sm" href="#">メンバー</a>
+                        <a class="btn btn--sm" href="{{ route('members.index', $ch) }}">メンバー</a>
                     @endif
                     @if (auth()->id() === $ch->owner_id)
                         <a class="btn btn--sm" href="{{ route('channels.edit', $ch) }}">編集</a>

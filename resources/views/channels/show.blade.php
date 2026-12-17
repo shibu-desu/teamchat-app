@@ -20,6 +20,9 @@
         </div>
         <div class="channel__acts">
             @if (auth()->id() === $channel->owner_id)
+                @if ($channel->is_private)
+                    <a class="btn btn--sm" href="{{ route('members.index', $channel) }}">メンバー管理</a>
+                @endif
                 <a class="btn btn--sm" href="{{ route('channels.edit', $channel) }}">編集</a>
             @endif
         </div>
