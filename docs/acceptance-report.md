@@ -107,8 +107,8 @@ deprecated の 2 件は `Tests\Feature\Auth\LoginTest` の2つ。PHP 8.5 で非�
 
 | 項目 | 状態 |
 |:--|:--|
-| ブランチ | `chore/handover`。`main` との差はコミット 1件（`6a6704c` CRUD 表とテーブル定義を実物に揃える） |
-| 未コミット | `database/seeders/` の 4ファイル、`tests/Feature/SeederTest.php`、`docs/design/features.md`、この報告書 |
+| ブランチ | `chore/handover`（push はしていない）。`main` との差は次のコミット: `6a6704c` CRUD 表とテーブル定義・`b7c6a4f` 初期データのシーダー・`340f2c6` 機能一覧の追記・`3f49d23` この報告書、およびこの表を直したコミット |
+| 未コミット | なし（今回の作業分はすべてコミット済み）。作業前からあった `.claude/agents/implementer.md`・`.claude/skills/start/` は手を付けずに残している |
 | 開発環境 | Sail のコンテナは起動中。DB は `migrate:fresh --seed` 済みで、初期データが入っている |
 | 未対応の食い違い | A-1〜A-4・A-6〜A-10、B-1、C-2、C-8 の D（1章で「未対応」としたもの） |
 | お披露目に直接響くもの | A-8：開発チャンネルの「削除済み・返信3件」のリンクを押すと 404 になる。A-6：返信のあるチャンネル（全体連絡・開発）を削除できない |
